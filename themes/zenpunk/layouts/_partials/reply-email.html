@@ -1,0 +1,23 @@
+{{- /*
+"Reply via email" link for a post. Disabled when site.Params.replyEmail is empty.
+
+@context {page}   page    The post.
+@context {string} format  "html" (default) or "feed".
+*/ -}}
+{{- $page := .page -}}
+{{- with site.Params.replyEmail -}}
+  {{- /* querify encodes spaces as "+", which mail clients show literally. */ -}}
+  {{- $query := replace (querify "subject" (printf "Re: %s" $page.Title)) "+" "%20" -}}
+  {{- $href := printf "mailto:%s?%s" . $query -}}
+  {{- if eq $.format "feed" -}}
+<hr><p><a href="{{ $href | safeURL }}">{{ i18n "replyEmail" }}</a></p>
+  {{- else -}}
+<div class="reply-email">
+  {{ i18n "replyPrompt" }}
+  <a href="{{ $href | safeURL }}">{{ i18n "replyEmail" }}</a>
+  {{- with site.GetPage "/contact" }}
+  <small>{{ i18n "replyPGP" }} <a href="{{ .RelPermalink }}">{{ .Title }}</a></small>
+  {{- end }}
+</div>
+  {{- end -}}
+{{- end -}}

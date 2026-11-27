@@ -25,7 +25,11 @@
 {{- $imageAlt := .Params.coverAlt | default .Title -}}
 {{- with .Params.cover -}}
   {{- with $.Resources.GetMatch . -}}
-    {{- $image = .Permalink -}}
+    {{- /* 1200x630 JPEG: the size and format every social card reader accepts. */ -}}
+    {{- $preview := .Fill "1200x630 jpg q82 Smart" -}}
+    {{- $image = $preview.Permalink -}}
+    {{- $imageWidth = $preview.Width -}}
+    {{- $imageHeight = $preview.Height -}}
   {{- end -}}
 {{- end -}}
 {{- if not $image -}}
@@ -43,6 +47,9 @@
 {{ with $description }}<meta name="description" content="{{ . }}">{{ end }}
 <link rel="canonical" href="{{ $canonical }}">
 {{ if .IsHome }}
+  {{- /* Ownership verification only: a plain meta tag, no script, nothing sent by visitors. */}}
+  {{ with site.Params.googleSiteVerification }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
+  {{ with site.Params.bingSiteVerification }}<meta name="msvalidate.01" content="{{ . }}">{{ end }}
   {{ $website := dict "@type" "WebSite" "@id" (printf "%s#website" $root) "url" $root "name" site.Title "alternateName" (site.Params.siteNameLatin | default site.Title) "publisher" (dict "@id" (printf "%s#author" $root)) }}
   <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $author $website) | jsonify | safeJS }}</script>
 {{ end }}

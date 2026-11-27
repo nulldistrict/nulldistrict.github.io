@@ -1,6 +1,8 @@
 baseURL = 'https://nulldistrict.github.io/'
 defaultContentLanguage = 'tr'
 defaultContentLanguageInSubdir = false
+# English has no content yet; re-enable by removing it from this list.
+disableLanguages = ['en']
 title = '空值街区'
 
 theme = 'zenpunk'
@@ -22,10 +24,9 @@ homeTitle = 'Netrunner Running Through Null District'
 description = "netrunner's notes from null district."
 
 [params]
-enableDisableJsDemo = true
 showLanguageSwitcher = false
-description = "netrunner's notes from null district."
-homeTitle = 'Netrunner Running Through Null District'
+description = 'Notes from a quiet corner of the web.'
+homeTitle = 'Null District — Eren Kaplan'
 author = 'Eren Kaplan'
 siteNameLatin = 'Null District'
 socialImage = 'images/social/null-district-rooftops-dither.png'
@@ -33,8 +34,13 @@ socialImageAlt = 'Mirror’s Edge rooftop leap screenshot converted to black-and
 licenseName = 'CC BY-NC-SA 4.0'
 licenseURL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 canonicalBaseURL = 'https://nulldistrict.github.io/'
-fediverseCreator = '@ek@infosec.exchange' # Full Mastodon handle: @name@server.example
-mastodonProfile = 'https://infosec.exchange/@ek'  # Public profile URL for rel=me verification
+fediverseCreator = '@eren@ohai.social' # Full Mastodon handle: @name@server.example
+mastodonProfile = 'https://ohai.social/@eren'  # Public profile URL for rel=me verification
+# Search engine ownership verification (meta tag on the home page only).
+# Paste only the content="..." value from Search Console / Bing Webmaster.
+googleSiteVerification = ''
+bingSiteVerification = ''
+replyEmail = 'erenkaplan@disroot.org' # "Reply via email" under posts and in RSS; remove to disable
 blueskyProfile = 'https://bsky.app/profile/erenkaplan.bsky.social'   # Public https://bsky.app/profile/... URL
 # For mirrors, keep canonicalBaseURL pointing to the primary publication.
 # When omitted, canonical URLs use baseURL.
@@ -124,3 +130,39 @@ weight = 150
 name = 'Github'
 url = 'https://github.com/nulldistrict'
 weight = 160
+
+# Standalone markdown images are rendered without a wrapping <p>,
+# so render-image.html can emit <figure> safely.
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
+[imaging]
+resampleFilter = 'Lanczos'
+
+# Publish only the processed variants of post images, not the originals.
+[[cascade]]
+[cascade.build]
+publishResources = false
+[cascade.target]
+path = '{/posts,/posts/**}'
+
+# 88x31 buttons in the footer, shown at their native pixel size.
+[[params.badges]]
+name = 'Arch Linux'
+image = 'images/badges/archlinux.webp'
+url = 'https://archlinux.org/'
+
+[[params.badges]]
+name = 'Debian'
+image = 'images/badges/debian.webp'
+url = 'https://www.debian.org/'
+
+[[params.badges]]
+name = 'NixOS'
+image = 'images/badges/nixos.png'
+url = 'https://nixos.org/'
+
+[[params.badges]]
+name = 'Made with Emacs'
+image = 'images/badges/emacs.png'
+url = 'https://www.gnu.org/software/emacs/'

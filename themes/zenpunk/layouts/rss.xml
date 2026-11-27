@@ -8,7 +8,7 @@
   {{- $pages = first $limit $pages -}}
 {{- end -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
@@ -27,6 +27,19 @@
       <guid isPermaLink="true">{{ .Permalink }}</guid>
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
       <description>{{ .Summary | html }}</description>
+      {{- /* Full text for feed readers: absolute URLs, no responsive attributes. */}}
+      {{- $root := strings.TrimRight "/" site.Home.Permalink }}
+      {{- $body := .Content }}
+      {{- $item := . }}
+      {{- with .Resources.GetMatch .Params.cover }}
+        {{- $cover := .Resize (printf "%dx webp q80" (cond (gt .Width 1440) 1440 .Width)) }}
+        {{- $alt := $item.Params.coverAlt | default $item.Title | htmlEscape }}
+        {{- $body = printf `<p><img src="%s" width="%d" height="%d" alt="%s"></p>%s` $cover.RelPermalink $cover.Width $cover.Height $alt $body }}
+      {{- end }}
+      {{- $body = $body | replaceRE `\s(srcset|sizes|loading|decoding)="[^"]*"` "" }}
+      {{- $body = $body | replaceRE `(src|href)="/` (printf `$1="%s/` $root) }}
+      {{- $body = printf "%s%s" $body (partial "reply-email.html" (dict "page" . "format" "feed")) }}
+      <content:encoded>{{ printf "<![CDATA[%s]]>" (replace $body "]]>" "]]]]><![CDATA[>") | safeHTML }}</content:encoded>
     </item>
     {{ end }}
   </channel>

@@ -30,11 +30,31 @@
         src="{{ ($qr | fingerprint).RelPermalink }}"
         width="{{ $qr.Width }}"
         height="{{ $qr.Height }}"
-        alt="QR code for {{ .Title }}"
+        alt="QR code for {{ .Title | default site.Title }}"
+        loading="lazy"
       >
 
     </div>
 
   </div>
+
+  {{ with site.Params.badges }}
+  <ul class="footer-badges">
+    {{ range . }}
+      {{ $size := images.Config (printf "static/%s" .image) }}
+      <li>
+        <a href="{{ .url }}" title="{{ .name }}">
+          <img
+            src="{{ .image | relURL }}"
+            width="{{ $size.Width }}"
+            height="{{ $size.Height }}"
+            alt="{{ .name }}"
+            loading="lazy"
+          >
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+  {{ end }}
 
 </footer>

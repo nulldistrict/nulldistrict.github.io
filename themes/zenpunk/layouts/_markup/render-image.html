@@ -1,0 +1,23 @@
+{{- /*
+Markdown images: page-bundle or assets/ images are converted to responsive WebP.
+Remote URLs and files under static/ are left untouched.
+A title (![alt](src "caption")) becomes a figcaption.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $img := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- with .PageInner.Resources.Get $path -}}
+    {{- $img = . -}}
+  {{- else -}}
+    {{- with resources.Get $path -}}{{- $img = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if .Title }}<figure>{{ end -}}
+{{- if and $img (eq $img.ResourceType "image") -}}
+  {{- partial "image.html" (dict "img" $img "alt" .PlainText) -}}
+{{- else -}}
+  <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy" decoding="async">
+{{- end -}}
+{{- with .Title }}<figcaption>{{ . }}</figcaption></figure>{{ end -}}

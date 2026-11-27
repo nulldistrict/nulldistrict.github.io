@@ -1,0 +1,38 @@
+{{- /* Post card used by the home page and collection lists. @context {page} */ -}}
+<article class="post-card">
+
+  <div class="post-card-header">
+
+    <h2 class="post-card-title">
+      <a href="{{ .RelPermalink }}">
+        {{ .LinkTitle }}
+      </a>
+    </h2>
+
+    <time
+      class="post-card-date"
+      datetime="{{ .Date.Format "2006-01-02" }}"
+    >
+      {{ .Date.Format "2 Jan '06" }}
+    </time>
+
+  </div>
+
+  {{ with .Resources.GetMatch .Params.cover }}
+    <a
+      class="post-card-image"
+      href="{{ $.RelPermalink }}"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      {{ partial "image.html" (dict "img" . "alt" ($.Params.coverAlt | default $.Title) "ratio" "16x9") }}
+    </a>
+  {{ end }}
+
+  {{ with .Params.description }}
+    <p class="post-card-description">
+      {{ . }}
+    </p>
+  {{ end }}
+
+</article>

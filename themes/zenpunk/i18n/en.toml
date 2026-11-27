@@ -22,3 +22,9 @@ other = "You can try finding the page with a search engine by adding this to you
 other = "For example:"
 [backHome]
 other = "Return to the home page"
+[replyPrompt]
+other = "Something to say about this post?"
+[replyEmail]
+other = "Reply via email."
+[replyPGP]
+other = "My GPG key and other channels:"

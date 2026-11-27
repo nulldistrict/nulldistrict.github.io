@@ -22,3 +22,9 @@ other = "Bir arama motorunda, aradığın konuya şu ifadeyi ekleyerek sayfayı 
 other = "Örneğin:"
 [backHome]
 other = "Ana sayfaya dön"
+[replyPrompt]
+other = "Bu yazı hakkında söylemek istediğin bir şey mi var?"
+[replyEmail]
+other = "E-posta ile yanıtla."
+[replyPGP]
+other = "GPG anahtarım ve diğer yollar:"

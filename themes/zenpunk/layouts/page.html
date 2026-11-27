@@ -20,13 +20,7 @@
 
 
   {{ with .Resources.GetMatch .Params.cover }}
-
-    <img
-      class="post-cover"
-      src="{{ .RelPermalink }}"
-      alt="{{ $.Title }}"
-    >
-
+    {{ partial "image.html" (dict "img" . "alt" ($.Params.coverAlt | default $.Title) "class" "post-cover" "lazy" false) }}
   {{ end }}
 
 
@@ -34,6 +28,8 @@
     {{ .Content }}
   </div>
 
+
+  {{ partial "reply-email.html" (dict "page" .) }}
 
   {{ partial "support-callout.html" . }}
 

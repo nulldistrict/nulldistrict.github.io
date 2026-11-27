@@ -1,0 +1,70 @@
+{{- /*
+Renders a processed, responsive WebP image from a Hugo image resource.
+
+@context {resource} img      Image resource (page bundle or assets).
+@context {string}   alt      Alternative text.
+@context {string}   class    Optional class attribute.
+@context {string}   ratio    Optional crop ratio as "WxH" (e.g. "16x9"); omit to keep the original ratio.
+@context {bool}     lazy     Lazy-load the image (default true).
+@context {string}   sizes    Optional sizes attribute.
+
+@example: {{ partial "image.html" (dict "img" $cover "alt" .Title "ratio" "16x9") }}
+*/ -}}
+
+{{- $img := .img -}}
+{{- $lazy := true -}}
+{{- if isset . "lazy" }}{{ $lazy = .lazy }}{{ end -}}
+{{- $sizes := .sizes | default "(max-width: 830px) 100vw, 720px" -}}
+
+{{- if or (eq $img.MediaType.SubType "svg") (eq $img.MediaType.SubType "gif") -}}
+  {{- /* SVG and animated GIF are published untouched. */ -}}
+  <img
+    {{- with .class }} class="{{ . }}"{{ end }}
+    src="{{ $img.RelPermalink }}"
+    alt="{{ .alt }}"
+    {{- if $lazy }} loading="lazy"{{ end }}
+    decoding="async"
+  >
+{{- else -}}
+  {{- $widths := slice 720 1440 -}}
+  {{- $sources := slice -}}
+  {{- range $widths -}}
+    {{- if le . $img.Width -}}{{- $sources = $sources | append . -}}{{- end -}}
+  {{- end -}}
+  {{- /* Keep the original width as the largest candidate when it falls between steps. */ -}}
+  {{- if lt $img.Width (index $widths (sub (len $widths) 1)) -}}
+    {{- if not (in $sources $img.Width) }}{{ $sources = $sources | append $img.Width }}{{ end -}}
+  {{- end -}}
+
+  {{- $processed := slice -}}
+  {{- range $sources -}}
+    {{- $w := . -}}
+    {{- $out := "" -}}
+    {{- with $.ratio -}}
+      {{- $parts := split . "x" -}}
+      {{- $h := div (mul $w (int (index $parts 1))) (int (index $parts 0)) -}}
+      {{- $out = $img.Fill (printf "%dx%d webp q80 Smart" $w $h) -}}
+    {{- else -}}
+      {{- $out = $img.Resize (printf "%dx webp q80" $w) -}}
+    {{- end -}}
+    {{- $processed = $processed | append $out -}}
+  {{- end -}}
+
+  {{- $default := index $processed 0 -}}
+  {{- $srcset := slice -}}
+  {{- range $processed }}{{ $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) }}{{ end -}}
+
+  <img
+    {{- with .class }} class="{{ . }}"{{ end }}
+    src="{{ $default.RelPermalink }}"
+    {{- if gt (len $processed) 1 }}
+    srcset="{{ delimit $srcset ", " }}"
+    sizes="{{ $sizes }}"
+    {{- end }}
+    width="{{ $default.Width }}"
+    height="{{ $default.Height }}"
+    alt="{{ .alt }}"
+    {{- if $lazy }} loading="lazy"{{ end }}
+    decoding="async"
+  >
+{{- end -}}

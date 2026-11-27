@@ -1,7 +1,7 @@
 baseURL = 'https://nulldistrict.github.io/'
 defaultContentLanguage = 'tr'
 defaultContentLanguageInSubdir = false
-# English has no content yet; re-enable by removing it from this list.
+# English has no content yet
 disableLanguages = ['en']
 title = '空值街区'
 
@@ -25,8 +25,8 @@ description = "netrunner's notes from null district."
 
 [params]
 showLanguageSwitcher = false
-description = 'Notes from a quiet corner of the web.'
-homeTitle = 'Null District — Eren Kaplan'
+description = "netrunner's notes from null district."
+homeTitle = 'Netrunner Running Through Null District'
 author = 'Eren Kaplan'
 siteNameLatin = 'Null District'
 socialImage = 'images/social/null-district-rooftops-dither.png'
@@ -38,9 +38,9 @@ fediverseCreator = '@eren@ohai.social' # Full Mastodon handle: @name@server.exam
 mastodonProfile = 'https://ohai.social/@eren'  # Public profile URL for rel=me verification
 # Search engine ownership verification (meta tag on the home page only).
 # Paste only the content="..." value from Search Console / Bing Webmaster.
-googleSiteVerification = ''
+googleSiteVerification = 'nm4yV0s75SMeohSjT5nB7ZSjg5lzZNYCGZdQ5_cmVGg'
 bingSiteVerification = ''
-replyEmail = 'erenkaplan@disroot.org' # "Reply via email" under posts and in RSS; remove to disable
+replyEmail = 'erenkaplansec@gmail.com' 
 blueskyProfile = 'https://bsky.app/profile/erenkaplan.bsky.social'   # Public https://bsky.app/profile/... URL
 # For mirrors, keep canonicalBaseURL pointing to the primary publication.
 # When omitted, canonical URLs use baseURL.
